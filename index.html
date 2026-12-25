@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万司音生日快乐</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  color:white;
+  background:
+  radial-gradient(circle at 50% 40%,#514078,#272044 55%,#11172e);
+}
+
+.stars{position:fixed;inset:0;pointer-events:none}
+.star{
+  position:absolute;color:white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
+}
+
+.content{
+  position:relative;z-index:2;
+  width:100%;padding:25px 15px;
+  animation:appear 2s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.subtitle{
+  letter-spacing:7px;color:#d8c5ff;
+  font-size:13px;margin-bottom:20px;
+}
+
+h1{
+  font-size:clamp(35px,8vw,62px);
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#a9baff,#f0baff,#91dcff,#c6a1ff);
+  background-size:250%;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:shine 5s linear infinite;
+  filter:drop-shadow(0 0 12px #c5a5ff);
+}
+@keyframes shine{to{background-position:250%}}
+
+.intro{
+  margin-top:15px;color:#e4d8ff;
+  font-size:15px;letter-spacing:3px;
+}
+
+.cake-area{
+  height:290px;width:320px;
+  max-width:100%;margin:15px auto 0;
+  position:relative;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-12px)}
+}
+
+.cake{
+  position:absolute;bottom:35px;
+  left:50%;transform:translateX(-50%);
+  width:260px;height:175px;
+}
+
+.layer{
+  position:absolute;border-radius:15px;
+  box-shadow:inset 0 -8px 12px #0002,0 5px 12px #0003;
+}
+.bottom{
+  width:260px;height:75px;bottom:0;
+  background:linear-gradient(120deg,#8d79e9,#c2a5ff,#9278e7);
+}
+.middle{
+  width:220px;height:65px;bottom:65px;left:20px;
+  background:linear-gradient(120deg,#ed8ebd,#ffd0e6,#e99acb);
+}
+.top{
+  width:175px;height:55px;bottom:120px;left:42px;
+  background:linear-gradient(120deg,#80cbea,#d0f1ff,#8bceef);
+}
+
+.cream{
+  position:absolute;height:12px;
+  background:#fff3fa;border-radius:50%;
+}
+.cream.one{width:225px;bottom:119px;left:18px}
+.cream.two{width:180px;bottom:174px;left:40px}
+
+.dot{
+  position:absolute;width:9px;height:9px;
+  background:#ffe78d;border-radius:50%;
+}
+.d1{bottom:20px;left:45px}
+.d2{bottom:45px;left:110px}
+.d3{bottom:20px;left:190px}
+.d4{bottom:45px;left:225px}
+
+.cherry{
+  position:absolute;width:18px;height:18px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffcedd,#e94e8c);
+  bottom:178px;z-index:4;
+}
+.c1{left:85px}
+.c2{left:125px;bottom:190px}
+.c3{left:165px}
+.c4{left:205px;bottom:190px}
+
+.candle{
+  position:absolute;bottom:174px;
+  width:10px;height:45px;z-index:5;
+  background:repeating-linear-gradient(45deg,#fff 0 5px,#ff8ec4 5px 10px);
+  border-radius:4px;
+}
+.k1{left:85px}
+.k2{left:125px;height:57px;background:repeating-linear-gradient(45deg,#fff 0 5px,#a58bff 5px 10px)}
+.k3{left:165px}
+.k4{left:205px;height:50px;background:repeating-linear-gradient(45deg,#fff 0 5px,#83d7f4 5px 10px)}
+
+.flame{
+  position:absolute;width:14px;height:20px;
+  top:-21px;left:-2px;
+  border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle,#fff9b0,#ffb43f 65%,#ff7544);
+  filter:drop-shadow(0 0 8px orange);
+  animation:flicker .5s infinite alternate;
+}
+@keyframes flicker{
+  to{transform:rotate(10deg) scale(1.15)}
+}
+
+.plate{
+  position:absolute;bottom:25px;
+  left:50%;transform:translateX(-50%);
+  width:300px;height:20px;border-radius:50%;
+  background:linear-gradient(#eee0ff,#9d8bc9);
+  box-shadow:0 8px 25px #c3a5ff66;
+}
+
+.message{
+  color:#eee3ff;font-size:15px;
+  line-height:2.3;letter-spacing:2px;
+}
+.signature{
+  margin-top:20px;color:#bba9ed;
+  font-size:12px;letter-spacing:4px;
+}
+.heart{color:#ff9fcf;animation:beat 1s infinite;display:inline-block}
+@keyframes beat{50%{transform:scale(1.4)}}
+
+.confetti{
+  position:fixed;top:-15px;width:7px;height:12px;
+  border-radius:3px;pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media(max-width:400px){
+  .cake-area{transform:scale(.9);margin-top:0}
+  .message{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="content">
+  <div class="subtitle">A SPECIAL DAY FOR YOU</div>
+
+  <h1>万司音生日快乐</h1>
+
+  <div class="intro">✦ 愿所有美好如期而至 ✦</div>
+
+  <div class="cake-area">
+    <div class="plate"></div>
+    <div class="cake">
+      <div class="layer bottom"></div>
+      <div class="layer middle"></div>
+      <div class="layer top"></div>
+
+      <div class="cream one"></div>
+      <div class="cream two"></div>
+
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+      <div class="dot d4"></div>
+
+      <div class="cherry c1"></div>
+      <div class="cherry c2"></div>
+      <div class="cherry c3"></div>
+      <div class="cherry c4"></div>
+
+      <div class="candle k1"><div class="flame"></div></div>
+      <div class="candle k2"><div class="flame"></div></div>
+      <div class="candle k3"><div class="flame"></div></div>
+      <div class="candle k4"><div class="flame"></div></div>
+    </div>
+  </div>
+
+  <div class="message">
+    愿新的一岁，<br>
+    有数不尽的快乐与惊喜。<br>
+    愿你永远闪闪发光，<br>
+    也永远被温柔以待。
+  </div>
+
+  <div class="signature">
+    MADE WITH <span class="heart">♥</span> FOR YOU
+  </div>
+</div>
+
+<script>
+const stars=document.getElementById("stars");
+
+for(let i=0;i<75;i++){
+  const s=document.createElement("span");
+  s.className="star";
+  s.textContent=Math.random()>.5?"✦":"·";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=8+Math.random()*15+"px";
+  s.style.animationDelay=Math.random()*3+"s";
+  stars.appendChild(s);
+}
+
+const colors=["#ff91c8","#a99aff","#83d9ff","#ffe58c","#a9f0d1","#fff"];
+
+function confetti(){
+  const p=document.createElement("div");
+  p.className="confetti";
+  p.style.left=Math.random()*100+"vw";
+  p.style.background=colors[Math.floor(Math.random()*colors.length)];
+  p.style.animationDuration=4+Math.random()*5+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),9000);
+}
+
+setInterval(confetti,180);
+</script>
+
+</body>
+</html>
